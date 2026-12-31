@@ -6,10 +6,15 @@
   "description": "ECDSA/ECDH P-384 (secp384r1) accelerator with key generation, RFC 6979 deterministic signing, signature verification, ECDH shared key computation, and public key validation. Features Radix-48 pipelined Montgomery multiplier, point randomization, scalar blinding, and signature masking for side-channel resistance. AHB-Lite slave interface. Extracted from CHIPS Alliance Caliptra Root of Trust.",
   "license": "Apache-2.0",
   "maturity": "production",
-  "target": ["asic", "fpga"],
-  "design_type": ["digital"],
+  "target": [
+    "asic",
+    "fpga"
+  ],
+  "design_type": [
+    "digital"
+  ],
   "created": "2026-03-27T20:52:56Z",
-  "updated": "2026-03-27T20:52:56Z",
+  "updated": "2026-12-31T05:42:02Z",
   "source": {
     "type": "git",
     "url": "https://github.com/chipsalliance/caliptra-rtl",
@@ -19,30 +24,112 @@
     "containsEncryptedPayload": false,
     "indexing": true
   },
-  "maintainers": [{"name": "Vyges", "email": "team@vyges.com", "url": "https://vyges.com", "github": "vyges"}],
+  "maintainers": [
+    {
+      "name": "Vyges",
+      "email": "team@vyges.com",
+      "url": "https://vyges.com",
+      "github": "vyges"
+    }
+  ],
   "interfaces": [
-    {"type": "bus", "direction": "slave", "protocol": "AHB-Lite", "port": "ahb", "width": 32, "description": "AHB-Lite slave interface. 32-bit address and data bus."},
-    {"type": "keyvault", "direction": "both", "protocol": "kv_read/kv_write", "port": "kv", "description": "KeyVault: 2 read ports (parallel key reads) and 1 write port for secure storage."},
-    {"type": "control", "direction": "input", "port": "pcr_signing_data", "description": "PCR signing data input for platform attestation."},
-    {"type": "interrupt", "direction": "output", "port": "error_intr", "description": "Error interrupt."},
-    {"type": "interrupt", "direction": "output", "port": "notif_intr", "description": "Completion notification interrupt."},
-    {"type": "status", "direction": "output", "port": "busy_o", "description": "ECC engine busy indicator."},
-    {"type": "clock", "direction": "input", "port": "clk", "description": "System clock."},
-    {"type": "reset", "direction": "input", "port": "reset_n", "polarity": "active_low", "description": "Asynchronous active-low reset."}
+    {
+      "type": "bus",
+      "direction": "slave",
+      "protocol": "AHB-Lite",
+      "port": "ahb",
+      "width": 32,
+      "description": "AHB-Lite slave interface. 32-bit address and data bus."
+    },
+    {
+      "type": "keyvault",
+      "direction": "both",
+      "protocol": "kv_read/kv_write",
+      "port": "kv",
+      "description": "KeyVault: 2 read ports (parallel key reads) and 1 write port for secure storage."
+    },
+    {
+      "type": "control",
+      "direction": "input",
+      "port": "pcr_signing_data",
+      "description": "PCR signing data input for platform attestation."
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "port": "error_intr",
+      "description": "Error interrupt."
+    },
+    {
+      "type": "interrupt",
+      "direction": "output",
+      "port": "notif_intr",
+      "description": "Completion notification interrupt."
+    },
+    {
+      "type": "status",
+      "direction": "output",
+      "port": "busy_o",
+      "description": "ECC engine busy indicator."
+    },
+    {
+      "type": "clock",
+      "direction": "input",
+      "port": "clk",
+      "description": "System clock."
+    },
+    {
+      "type": "reset",
+      "direction": "input",
+      "port": "reset_n",
+      "polarity": "active_low",
+      "description": "Asynchronous active-low reset."
+    }
   ],
   "parameters": [
-    {"name": "AHB_ADDR_WIDTH", "type": "int", "default": 32, "description": "AHB address bus width."},
-    {"name": "AHB_DATA_WIDTH", "type": "int", "default": 32, "description": "AHB data bus width."},
-    {"name": "REG_SIZE", "type": "int", "default": 384, "description": "Operand size in bits (P-384)."},
-    {"name": "RND_SIZE", "type": "int", "default": 192, "description": "Scalar blinding random value size in bits."},
-    {"name": "RADIX", "type": "int", "default": 48, "description": "Montgomery multiplier radix."}
+    {
+      "name": "AHB_ADDR_WIDTH",
+      "type": "int",
+      "default": 32,
+      "description": "AHB address bus width."
+    },
+    {
+      "name": "AHB_DATA_WIDTH",
+      "type": "int",
+      "default": 32,
+      "description": "AHB data bus width."
+    },
+    {
+      "name": "REG_SIZE",
+      "type": "int",
+      "default": 384,
+      "description": "Operand size in bits (P-384)."
+    },
+    {
+      "name": "RND_SIZE",
+      "type": "int",
+      "default": 192,
+      "description": "Scalar blinding random value size in bits."
+    },
+    {
+      "name": "RADIX",
+      "type": "int",
+      "default": 48,
+      "description": "Montgomery multiplier radix."
+    }
   ],
   "performance": {
     "curve": "P-384 (secp384r1)",
     "operand_width": 384,
     "multiplier_radix": 48,
     "data_width": 32,
-    "operations": ["keygen", "sign (ECDSA)", "verify (ECDSA)", "shared_key (ECDH)", "pk_chk"]
+    "operations": [
+      "keygen",
+      "sign (ECDSA)",
+      "verify (ECDSA)",
+      "shared_key (ECDH)",
+      "pk_chk"
+    ]
   },
   "architecture": {
     "type": "peripheral",
@@ -61,23 +148,70 @@
       "Micro-operation sequencer for complex operations"
     ]
   },
-  "asic": {"flavor": "digital", "technology": ["sky130A", "GF22", "TSMC"]},
-  "fpga": {"toolchain": ["Vivado", "Quartus"], "devices": ["Artix-7", "Ultrascale+"]},
+  "asic": {
+    "flavor": "digital",
+    "technology": [
+      "sky130A",
+      "GF22",
+      "TSMC"
+    ]
+  },
+  "fpga": {
+    "toolchain": [
+      "Vivado",
+      "Quartus"
+    ],
+    "devices": [
+      "Artix-7",
+      "Ultrascale+"
+    ]
+  },
   "dependencies": [
-    {"name": "caliptra-libs", "type": "library", "description": "AHB slave interface, clock gating, synchronizers"},
-    {"name": "keyvault", "type": "integration", "description": "KeyVault read/write clients"},
-    {"name": "caliptra-hmac-drbg", "type": "core", "description": "HMAC-DRBG for RFC 6979 nonce generation"},
-    {"name": "pcrvault", "type": "integration", "description": "PCR signing data interface"}
+    {
+      "name": "caliptra-libs",
+      "type": "library",
+      "description": "AHB slave interface, clock gating, synchronizers"
+    },
+    {
+      "name": "keyvault",
+      "type": "integration",
+      "description": "KeyVault read/write clients"
+    },
+    {
+      "name": "caliptra-hmac-drbg",
+      "type": "core",
+      "description": "HMAC-DRBG for RFC 6979 nonce generation"
+    },
+    {
+      "name": "pcrvault",
+      "type": "integration",
+      "description": "PCR signing data interface"
+    }
   ],
   "test": {
-    "testbenches": ["systemverilog", "formal"],
+    "testbenches": [
+      "systemverilog",
+      "formal"
+    ],
     "status": "upstream_passing",
     "coverage": "functional",
     "formal_verification": "Montgomery multiplier and HMAC-DRBG formally verified",
     "test_cases": [
-      {"name": "ecc_top_tb", "description": "Top-level functional tests with 10 P-384 test vectors", "status": "passing"},
-      {"name": "ecc_montgomerymultiplier_tb", "description": "Montgomery multiplier unit test", "status": "passing"},
-      {"name": "ecc_formal", "description": "Formal verification of multiplier and DRBG interface", "status": "passing"}
+      {
+        "name": "ecc_top_tb",
+        "description": "Top-level functional tests with 10 P-384 test vectors",
+        "status": "passing"
+      },
+      {
+        "name": "ecc_montgomerymultiplier_tb",
+        "description": "Montgomery multiplier unit test",
+        "status": "passing"
+      },
+      {
+        "name": "ecc_formal",
+        "description": "Formal verification of multiplier and DRBG interface",
+        "status": "passing"
+      }
     ]
   },
   "documentation": {
@@ -114,8 +248,23 @@
   },
   "categories": {
     "primary": "security",
-    "secondary": ["crypto", "accelerator"],
-    "tags": ["ecc", "ecdsa", "ecdh", "p384", "caliptra", "root-of-trust", "montgomery", "side-channel", "rfc6979", "ahb", "chips-alliance"]
+    "secondary": [
+      "crypto",
+      "accelerator"
+    ],
+    "tags": [
+      "ecc",
+      "ecdsa",
+      "ecdh",
+      "p384",
+      "caliptra",
+      "root-of-trust",
+      "montgomery",
+      "side-channel",
+      "rfc6979",
+      "ahb",
+      "chips-alliance"
+    ]
   },
   "trust": {
     "verification_level": "silicon_proven",
@@ -126,7 +275,14 @@
     "last_activity": "2026-03-27"
   },
   "meta": {
-    "template": {"generator": "manual (gold-standard pass 2026-03-27)", "template_version": "1.0.0", "generated_at": "2026-03-27T20:52:56Z"},
-    "schema": {"version": "1.0.0"}
-  }
+    "template": {
+      "generator": "manual (gold-standard pass 2026-03-27)",
+      "template_version": "1.0.0",
+      "generated_at": "2026-03-27T20:52:56Z"
+    },
+    "schema": {
+      "version": "1.0.0"
+    }
+  },
+  "top_module": "ecc_top"
 }
